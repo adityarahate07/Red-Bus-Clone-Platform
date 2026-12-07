@@ -62,11 +62,10 @@ export class TranslationService {
     const saved = this.readSavedLanguage();
     this.applyDocumentLang(saved);
     this.langSubject.next(saved);
-    // Load English JSON from assets as well (keeps runtime file in sync), and load active language
+    // Preload all language dictionaries in background so switching languages is instant
     this.loadLanguageFile('en');
-    if (saved !== 'en') {
-      this.loadLanguageFile(saved);
-    }
+    this.loadLanguageFile('hi');
+    this.loadLanguageFile('mr');
   }
 
   setLanguage(lang: string, syncBackend = true): void {
@@ -148,7 +147,7 @@ export class TranslationService {
   }
 
   private loadLanguageFile(lang: LanguageCode): void {
-    this.http.get<Record<string, any>>(`assets/i18n/${lang}.json`).subscribe({
+    this.http.get<Record<string, any>>(`/assets/i18n/${lang}.json`).subscribe({
       next: (data) => {
         if (data && typeof data === 'object') {
           this.cache[lang] = data;
