@@ -46,40 +46,52 @@ export class NavbarComponent implements OnInit, AfterViewInit, OnDestroy {
     return this.themeService.isDarkMode;
   }
 
+  private gsiInitialized = false;
+
   ngOnInit(): void {
     this.subs.push(
       this.userSession.currentUser$.subscribe((user) => {
         this.isloggedIn = !!user;
+        if (!user) {
+          setTimeout(() => this.initAndRenderGoogleButton(), 0);
+        }
       }),
       this.notifCenter.unreadCount$.subscribe((count) => {
         this.unreadNotifications = count;
       })
     );
-
-    if (typeof google !== 'undefined' && google?.accounts?.id) {
-      google.accounts.id.initialize({
-        client_id: '129421237209-jricn8ed4fgld4glk6k716deq5ebsmpb.apps.googleusercontent.com',
-        callback: (response: any) => {
-          this.handlelogin(response);
-        }
-      });
-    }
   }
 
   ngAfterViewInit(): void {
-    this.rendergooglebutton();
+    this.initAndRenderGoogleButton();
   }
 
   ngOnDestroy(): void {
     this.subs.forEach((s) => s.unsubscribe());
   }
 
-  private rendergooglebutton(): void {
-    if (typeof google === 'undefined' || !google?.accounts?.id) {
+  private initAndRenderGoogleButton(attempt = 0): void {
+    if (this.isloggedIn) {
       return;
+    }
+    if (typeof google === 'undefined' || !google?.accounts?.id) {
+      if (attempt < 20) {
+        setTimeout(() => this.initAndRenderGoogleButton(attempt + 1), 250);
+      }
+      return;
+    }
+    if (!this.gsiInitialized) {
+      google.accounts.id.initialize({
+        client_id: '129421237209-jricn8ed4fgld4glk6k716deq5ebsmpb.apps.googleusercontent.com',
+        callback: (response: any) => {
+          this.handlelogin(response);
+        }
+      });
+      this.gsiInitialized = true;
     }
     const googlebtn = document.getElementById('google-btn');
     if (googlebtn) {
+      googlebtn.innerHTML = '';
       google.accounts.id.renderButton(googlebtn, {
         theme: this.isDarkMode ? 'filled_black' : 'outline',
         size: 'medium',
@@ -113,11 +125,6 @@ export class NavbarComponent implements OnInit, AfterViewInit, OnDestroy {
 
   showHelp(): void {
     this.notificationService.show('notifications.helpInfo', 'info', undefined, 4500);
-  }
-
-  demoSignIn(): void {
-    const user = this.userSession.loginAsDemoTraveler();
-    this.notificationService.show('notifications.demoSignedIn', 'success', { name: user.name });
   }
 
   private decodetoken(token: string): any {

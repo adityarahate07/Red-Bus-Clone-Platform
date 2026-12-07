@@ -94,9 +94,9 @@ export class CommunityPageComponent implements OnInit, OnDestroy {
     return list;
   }
 
-  signInDemo(): void {
-    const user = this.userSession.loginAsDemoTraveler();
-    this.notificationService.show('notifications.demoSignedIn', 'success', { name: user.name });
+  promptGoogleSignIn(): void {
+    this.userSession.promptGoogleSignIn();
+    this.notificationService.show('notifications.pleaseLogin', 'info');
   }
 
   onPhotoSelected(event: Event): void {

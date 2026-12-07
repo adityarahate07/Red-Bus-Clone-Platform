@@ -1,7 +1,6 @@
 <div class="bus-booking-form">
-    <h4 class="passenger-main-title">{{ 'bookingForm.title' | translate }}</h4>
     <div class="content-block passenger-scroll-block">
-        <ng-container *ngFor="let seat of selectedseat; let index = index" class="content-block">
+        <ng-container *ngFor="let seat of selectedseat; let index = index">
             <div class="passanger-info-title">
                 <i class="material-icons" style="font-size: 25px; color: teal;">account_circle</i>
                 <span style="margin-left: 10px; margin-top: 2px;">{{ 'bookingForm.passengerInfo' | translate }}</span>
@@ -13,23 +12,40 @@
             </div>
 
             <div class="form-label">{{ 'bookingForm.name' | translate }}</div>
-            <div (change)="handlePassName($event, index)">
-                <input class="form-input" [placeholder]="'bookingForm.namePlaceholder' | translate" type="text" name="name" />
+            <div>
+                <input
+                    class="form-input"
+                    [placeholder]="'bookingForm.namePlaceholder' | translate"
+                    type="text"
+                    name="name{{ index }}"
+                    (input)="handlePassName($event, index)"
+                    (change)="handlePassName($event, index)" />
             </div>
-            <div style="display: flex; justify-content: space-between;">
-                <div style="display: flex; flex-direction: column;">
+
+            <div class="gender-age-row">
+                <div class="gender-col">
                     <div class="form-label">{{ 'bookingForm.gender' | translate }}</div>
-                    <div style="display: flex; justify-content: space-evenly; margin-top: 10px; gap: 8px; align-items: center;"
-                        (change)="handlePassGender($event, index)">
-                        <input class="radio-button" type="radio" name="gender{{ index }}" value="Male" />
-                        <div class="form-radio-label">{{ 'bookingForm.male' | translate }}</div>
-                        <input class="radio-button" type="radio" name="gender{{ index }}" value="Female" />
-                        <div class="form-radio-label">{{ 'bookingForm.female' | translate }}</div>
+                    <div class="gender-options" (change)="handlePassGender($event, index)">
+                        <label class="gender-option-label">
+                            <input class="radio-button" type="radio" name="gender{{ index }}" value="Male" />
+                            <span class="form-radio-label">{{ 'bookingForm.male' | translate }}</span>
+                        </label>
+                        <label class="gender-option-label">
+                            <input class="radio-button" type="radio" name="gender{{ index }}" value="Female" />
+                            <span class="form-radio-label">{{ 'bookingForm.female' | translate }}</span>
+                        </label>
                     </div>
                 </div>
-                <div style="display: flex; flex-direction: column;">
+                <div class="age-col">
                     <div class="form-label">{{ 'bookingForm.age' | translate }}</div>
-                    <input class="form-input" [placeholder]="'bookingForm.agePlaceholder' | translate" type="text" name="age"
+                    <input
+                        class="form-input"
+                        [placeholder]="'bookingForm.agePlaceholder' | translate"
+                        type="number"
+                        min="1"
+                        max="120"
+                        name="age{{ index }}"
+                        (input)="handlePassAge($event, index)"
                         (change)="handlePassAge($event, index)" />
                 </div>
             </div>
@@ -46,7 +62,7 @@
         <input class="form-input" [placeholder]="'bookingForm.emailPlaceholder' | translate" type="email" name="email" [(ngModel)]="passemail" />
         <div class="form-label">{{ 'bookingForm.phone' | translate }}</div>
         <div style="display: flex; justify-content: space-between; gap: 8px;">
-            <input class="form-input" placeholder="+91" type="text" style="width: 60px; color: var(--brand-accent);" />
+            <input class="form-input" value="+91" type="text" readonly style="width: 60px; flex-shrink: 0; color: var(--brand-accent);" />
             <input class="form-input" [placeholder]="'bookingForm.phonePlaceholder' | translate" type="number" name="phone" [(ngModel)]="passphn" />
         </div>
         <div style="display: flex; justify-content: flex-start; margin-top: 20px; align-items: center;">
@@ -65,14 +81,14 @@
         <div class="insure_title">
             {{ 'bookingForm.insureTitle' | translate }}
         </div>
-        <div style="display: flex; justify-content: flex-start; margin-top: 20px;">
-            <div style="display: flex; flex-direction: column; margin-top: 20px; align-items: center;">
+        <div style="display: flex; justify-content: flex-start; gap: 24px; flex-wrap: wrap; margin-top: 12px;">
+            <div style="display: flex; flex-direction: column; margin-top: 12px; align-items: center; text-align: center;">
                 <img src="https://s1.rdbuz.com/apps/images/india-acko-insurance/luggage.png" alt="insurance"
                     class="i-img" width="25" height="25" />
                 <div>{{ 'bookingForm.lossOfBaggage' | translate }}</div>
                 <div>{{ 'bookingForm.baggageCover' | translate }}</div>
             </div>
-            <div style="display: flex; flex-direction: column; margin-top: 20px; margin-left: 40px; align-items: center;">
+            <div style="display: flex; flex-direction: column; margin-top: 12px; align-items: center; text-align: center;">
                 <img src="https://s1.rdbuz.com/apps/images/india-acko-insurance/accident.png" alt="insurance"
                     class="i-img" width="25" height="25" />
                 <div>{{ 'bookingForm.personalAccident' | translate }}</div>

@@ -73,9 +73,9 @@ export class ProfilePageComponent implements OnInit, OnDestroy {
     );
   }
 
-  signInDemo(): void {
-    const user = this.userSession.loginAsDemoTraveler();
-    this.notificationService.show('notifications.demoSignedIn', 'success', { name: user.name });
+  promptGoogleSignIn(): void {
+    this.userSession.promptGoogleSignIn();
+    this.notificationService.show('notifications.pleaseLogin', 'info');
   }
 
   goToCommunity(): void {

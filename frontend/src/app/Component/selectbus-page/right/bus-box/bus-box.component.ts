@@ -34,7 +34,7 @@ export class BusBoxComponent implements OnInit {
     if (this.totalreview == 0) {
       this.totalreview = 1;
     }
-    this.avgrating = +this.avgrating / this.totalreview;
+    this.avgrating = Math.round((+this.avgrating / this.totalreview) * 10) / 10;
 
     if (this.bustype === 'standard') {
       this.seatprivce = (50 * Math.floor(this.routedetails.duration)) / 2;

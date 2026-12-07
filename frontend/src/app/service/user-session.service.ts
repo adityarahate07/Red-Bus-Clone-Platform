@@ -17,7 +17,6 @@ export interface SessionUser {
 }
 
 const SESSION_KEY = 'Loggedinuser';
-const LOCAL_BOOKINGS_KEY = 'tedbus_local_bookings';
 
 @Injectable({
   providedIn: 'root'
@@ -87,23 +86,6 @@ export class UserSessionService {
     this.translationService.syncFromUserProfile(normalized);
   }
 
-  loginAsDemoTraveler(): SessionUser {
-    const demoUser: SessionUser = {
-      _id: 'demo-user-aarav',
-      id: 'demo-user-aarav',
-      name: 'Aarav Sharma',
-      email: 'aarav.traveler@tedbus.in',
-      gender: 'Male',
-      isVerified: true,
-      isDemo: true,
-      preferredTheme: this.themeService.currentTheme,
-      preferredLanguage: this.translationService.currentLang
-    };
-    this.seedDemoCompletedBookings(demoUser);
-    this.setUser(demoUser);
-    return demoUser;
-  }
-
   clearUser(): void {
     try {
       sessionStorage.removeItem(SESSION_KEY);
@@ -113,69 +95,17 @@ export class UserSessionService {
     this.userSubject.next(null);
   }
 
-  private seedDemoCompletedBookings(user: SessionUser): void {
-    try {
-      const existingRaw = localStorage.getItem(LOCAL_BOOKINGS_KEY);
-      const existing: any[] = existingRaw ? JSON.parse(existingRaw) : [];
-      const hasDemo = existing.some((b) => b.customerId === user._id);
-      if (hasDemo) {
-        return;
+  promptGoogleSignIn(): void {
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    const googleApi = (window as any)?.google?.accounts?.id;
+    if (googleApi?.prompt) {
+      try {
+        googleApi.prompt();
+      } catch {
+        // Ignore if One Tap prompt is suppressed
       }
-
-      const demoBookings = [
-        {
-          _id: 'demo-booking-del-jai-1',
-          customerId: user._id,
-          passengerDetails: [{ name: user.name, gender: 'Male', age: 26 }],
-          email: user.email,
-          phoneNumber: '9876543210',
-          fare: 625,
-          status: 'completed',
-          bookingDate: '2026-10-12',
-          busId: 'bus-del-jai-1',
-          operatorName: 'TravelXpress',
-          seats: [12],
-          departureDetails: { city: 'Delhi', time: 8, date: '2026-10-15' },
-          arrivalDetails: { city: 'Jaipur', time: 13, date: '2026-10-15' },
-          duration: '5'
-        },
-        {
-          _id: 'demo-booking-mum-goa-1',
-          customerId: user._id,
-          passengerDetails: [{ name: user.name, gender: 'Male', age: 26 }],
-          email: user.email,
-          phoneNumber: '9876543210',
-          fare: 950,
-          status: 'completed',
-          bookingDate: '2026-09-18',
-          busId: 'bus-mum-goa-1',
-          operatorName: 'FastTransit',
-          seats: [7],
-          departureDetails: { city: 'Mumbai', time: 21, date: '2026-09-20' },
-          arrivalDetails: { city: 'Goa', time: 7, date: '2026-09-21' },
-          duration: '10'
-        },
-        {
-          _id: 'demo-booking-blr-mys-1',
-          customerId: user._id,
-          passengerDetails: [{ name: user.name, gender: 'Male', age: 26 }],
-          email: user.email,
-          phoneNumber: '9876543210',
-          fare: 420,
-          status: 'completed',
-          bookingDate: '2026-10-25',
-          busId: 'bus-blr-mys-1',
-          operatorName: 'EliteTravels',
-          seats: [4],
-          departureDetails: { city: 'Bangalore', time: 6, date: '2026-10-28' },
-          arrivalDetails: { city: 'Mysore', time: 9, date: '2026-10-28' },
-          duration: '3'
-        }
-      ];
-
-      localStorage.setItem(LOCAL_BOOKINGS_KEY, JSON.stringify([...demoBookings, ...existing]));
-    } catch {
-      // Ignore storage errors
     }
   }
 }

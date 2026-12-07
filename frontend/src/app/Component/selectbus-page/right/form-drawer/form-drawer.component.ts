@@ -1,5 +1,4 @@
 import { Component, Input } from '@angular/core';
-import { MatDrawer } from '@angular/material/sidenav';
 import { NotificationService } from '../../../../service/notification.service';
 
 @Component({
@@ -22,13 +21,20 @@ export class FormDrawerComponent {
 
   toogledrawer(open: boolean): void {
     this.formdrawerstate = open;
+    this.sidenavopened = open;
   }
 
-  openBookingDrawer(drawer: MatDrawer): void {
+  openBookingDrawer(): void {
     if (!this.selectedseat || this.selectedseat.length === 0) {
       this.notificationService.show('notifications.selectSeatFirst', 'warning');
       return;
     }
-    drawer.toggle();
+    this.sidenavopened = true;
+    this.formdrawerstate = true;
+  }
+
+  closeBookingDrawer(): void {
+    this.sidenavopened = false;
+    this.formdrawerstate = false;
   }
 }

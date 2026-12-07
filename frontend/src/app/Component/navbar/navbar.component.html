@@ -131,16 +131,6 @@
 
         <div id="google-btn" *ngIf="!isloggedIn"></div>
 
-        <button
-            *ngIf="!isloggedIn"
-            type="button"
-            class="nav-control-btn"
-            (click)="demoSignIn()"
-            [title]="'navbar.demoSignIn' | translate">
-            <i class="fa-solid fa-user-check"></i>
-            <span class="hidden lg:inline">{{ 'navbar.demoSignIn' | translate }}</span>
-        </button>
-
         <ng-container *ngIf="isloggedIn">
             <button
                 type="button"

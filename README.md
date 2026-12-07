@@ -21,7 +21,7 @@ The app combines a booking flow with six additional features: a travel community
 
 - Search bus routes between supported Indian cities and choose a travel date.
 - Browse bus options, select seats from an interactive layout, enter passenger details, and continue to checkout.
-- Sign in with Google OAuth or use the demo sign-in flow.
+- Sign in with Google OAuth via Google Identity Services (`Sign in with Google`).
 - View booked trips and manage trip and profile preferences.
 
 ### Additional features

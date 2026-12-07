@@ -217,9 +217,25 @@ export class CommunityService {
     this.writeLocalPosts(posts);
   }
 
+  private normalizePost(p: any): CommunityPost {
+    return {
+      ...p,
+      title: p?.title || '',
+      content: p?.content || '',
+      routeTag: p?.routeTag || '',
+      photoUrl: p?.photoUrl || '',
+      travelTips: Array.isArray(p?.travelTips) ? p.travelTips : [],
+      likes: Array.isArray(p?.likes) ? p.likes : [],
+      comments: Array.isArray(p?.comments) ? p.comments : [],
+      reports: Array.isArray(p?.reports) ? p.reports : [],
+      status: p?.status || 'published'
+    };
+  }
+
   private mergeServerPosts(serverPosts: CommunityPost[]): void {
     const local = this.readLocalPosts();
-    serverPosts.forEach((sp) => {
+    serverPosts.forEach((rawSp) => {
+      const sp = this.normalizePost(rawSp);
       const idx = local.findIndex((lp) => lp._id === sp._id);
       if (idx >= 0) {
         local[idx] = sp;
@@ -233,10 +249,12 @@ export class CommunityService {
   private readLocalPosts(): CommunityPost[] {
     try {
       const raw = localStorage.getItem(COMMUNITY_STORAGE_KEY);
-      const parsed: CommunityPost[] = raw ? JSON.parse(raw) : [];
-      return parsed.sort(
-        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-      );
+      const parsed: any[] = raw ? JSON.parse(raw) : [];
+      return parsed
+        .map((p) => this.normalizePost(p))
+        .sort(
+          (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+        );
     } catch {
       return [];
     }

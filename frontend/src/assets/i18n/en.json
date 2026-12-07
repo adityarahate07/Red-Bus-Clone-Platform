@@ -34,7 +34,7 @@
     "community": "Community",
     "routePlanner": "Route Planner",
     "notifications": "Notifications",
-    "demoSignIn": "Demo Verified Sign-In",
+    "googleSignIn": "Sign in with Google",
     "verifiedTraveler": "Verified Traveler"
   },
   "cities": {
@@ -374,7 +374,6 @@
     "languageSwitched": "Language changed to {{language}}",
     "seatAlreadyBooked": "Seat {{seat}} is already booked.",
     "helpInfo": "24/7 Customer Support: support@tedbus.in | Helpline: 1800-123-4567",
-    "demoSignedIn": "Signed in as Verified Traveler ({{name}}) with sample completed journeys!",
     "reviewSubmitted": "Thank you! Your route review has been published.",
     "reviewUpdated": "Your review has been updated.",
     "reviewReported": "Review flagged and removed from route ratings. Average rating recalculated.",

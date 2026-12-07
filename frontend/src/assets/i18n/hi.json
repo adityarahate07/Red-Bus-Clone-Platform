@@ -34,7 +34,7 @@
     "community": "कम्युनिटी",
     "routePlanner": "रूट प्लानर",
     "notifications": "सूचनाएँ",
-    "demoSignIn": "डेमो सत्यापित साइन-इन",
+    "googleSignIn": "Google से साइन इन करें",
     "verifiedTraveler": "सत्यापित यात्री"
   },
   "cities": {
@@ -374,7 +374,6 @@
     "languageSwitched": "भाषा {{language}} में बदल दी गई है",
     "seatAlreadyBooked": "सीट {{seat}} पहले से बुक है।",
     "helpInfo": "24/7 ग्राहक सहायता: support@tedbus.in | हेल्पलाइन: 1800-123-4567",
-    "demoSignedIn": "सत्यापित यात्री ({{name}}) के रूप में साइन इन हो गया (नमूना पूर्ण यात्राओं सहित)!",
     "reviewSubmitted": "धन्यवाद! आपकी मार्ग समीक्षा प्रकाशित हो गई है।",
     "reviewUpdated": "आपकी समीक्षा अपडेट कर दी गई है।",
     "reviewReported": "समीक्षा रिपोर्ट कर हटाई गई और औसत रेटिंग पुनः गणना की गई।",

@@ -10,9 +10,9 @@
         <i class="fa-solid fa-pen-nib"></i>
         {{ 'community.newStoryBtn' | translate }}
       </button>
-      <button *ngIf="!currentUser" type="button" class="btn-outline-theme" (click)="signInDemo()">
-        <i class="fa-solid fa-user-check"></i>
-        {{ 'navbar.demoSignIn' | translate }}
+      <button *ngIf="!currentUser" type="button" class="btn-outline-theme" (click)="promptGoogleSignIn()">
+        <i class="fa-brands fa-google"></i>
+        {{ 'navbar.googleSignIn' | translate }}
       </button>
     </div>
   </div>
@@ -48,9 +48,9 @@
 
     <div *ngIf="!currentUser" class="flex flex-wrap items-center gap-3">
       <p class="muted-text text-sm">{{ 'community.composer.verifiedNotice' | translate }}</p>
-      <button type="button" class="btn-brand" (click)="signInDemo()">
-        <i class="fa-solid fa-user-check"></i>
-        {{ 'navbar.demoSignIn' | translate }}
+      <button type="button" class="btn-brand" (click)="promptGoogleSignIn()">
+        <i class="fa-brands fa-google"></i>
+        {{ 'navbar.googleSignIn' | translate }}
       </button>
     </div>
 

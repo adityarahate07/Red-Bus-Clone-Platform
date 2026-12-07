@@ -40,9 +40,9 @@
     <!-- Case 1: Not logged in -->
     <div *ngIf="!currentUser" class="gate-notice">
       <p>{{ 'reviews.signInToReview' | translate }}</p>
-      <button type="button" class="btn-primary-brand" (click)="signInDemo()">
-        <i class="fa-solid fa-user-check"></i>
-        {{ 'navbar.demoSignIn' | translate }}
+      <button type="button" class="btn-primary-brand" (click)="promptGoogleSignIn()">
+        <i class="fa-brands fa-google"></i>
+        {{ 'navbar.googleSignIn' | translate }}
       </button>
     </div>
 

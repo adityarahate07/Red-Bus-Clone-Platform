@@ -1,9 +1,20 @@
-<button class="proceedButton" (click)="openBookingDrawer(drawer)">
+<button type="button" class="proceedButton" (click)="openBookingDrawer()">
     {{ 'seats.proceedToBook' | translate }}
 </button>
-<mat-drawer-container class="example-container">
-    <mat-drawer #drawer position="end" mode="over" class="example-sidenav">
-        <div style="width: 600px;">
+
+<div *ngIf="sidenavopened" class="booking-drawer-backdrop" (click)="closeBookingDrawer()">
+    <aside class="booking-drawer-panel" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+        <div class="booking-drawer-topbar">
+            <span class="booking-drawer-heading">{{ 'bookingForm.title' | translate }}</span>
+            <button
+                type="button"
+                class="booking-drawer-close"
+                (click)="closeBookingDrawer()"
+                [attr.aria-label]="'common.close' | translate">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="booking-drawer-body">
             <app-bus-booking-form
                 [selectedseat]="selectedseat"
                 [seatprice]="seatprice"
@@ -14,5 +25,5 @@
                 [operatorname]="operatorname">
             </app-bus-booking-form>
         </div>
-    </mat-drawer>
-</mat-drawer-container>
+    </aside>
+</div>

@@ -41,8 +41,9 @@
     <div *ngIf="selecteditem === 'trips'" class="rightPannel">
         <div *ngIf="!currentcustomer" class="empty-notice flex flex-wrap items-center gap-3">
             <span>{{ 'profile.notLoggedIn' | translate }}</span>
-            <button type="button" class="pref-pill pref-pill-active" (click)="signInDemo()">
-                {{ 'navbar.demoSignIn' | translate }}
+            <button type="button" class="pref-pill pref-pill-active" (click)="promptGoogleSignIn()">
+                <i class="fa-brands fa-google"></i>
+                {{ 'navbar.googleSignIn' | translate }}
             </button>
         </div>
         <div *ngIf="currentcustomer && (!mytrip || mytrip.length === 0)" class="empty-notice">
@@ -57,8 +58,9 @@
 
         <div *ngIf="!currentcustomer" class="empty-notice flex flex-wrap items-center gap-3">
             <span>{{ 'profile.notLoggedIn' | translate }}</span>
-            <button type="button" class="pref-pill pref-pill-active" (click)="signInDemo()">
-                {{ 'navbar.demoSignIn' | translate }}
+            <button type="button" class="pref-pill pref-pill-active" (click)="promptGoogleSignIn()">
+                <i class="fa-brands fa-google"></i>
+                {{ 'navbar.googleSignIn' | translate }}
             </button>
         </div>
 

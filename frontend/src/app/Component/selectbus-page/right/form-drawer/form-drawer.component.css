@@ -14,7 +14,7 @@
   text-align: center;
   background-color: var(--brand-primary);
   color: var(--text-inverse);
-  margin-top: 30px;
+  margin-top: 24px;
   cursor: pointer;
   border-radius: 4px;
 }
@@ -23,13 +23,63 @@
   background-color: var(--brand-primary-hover);
 }
 
-.example-container {
-  width: 100%;
-  max-width: 600px;
-  height: 500px;
-  background-color: transparent;
+.booking-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background-color: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: flex-end;
 }
 
-::ng-deep .mat-drawer-container {
-  background-color: transparent;
+.booking-drawer-panel {
+  width: 100%;
+  max-width: 560px;
+  height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border-left: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.booking-drawer-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.booking-drawer-heading {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.booking-drawer-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.booking-drawer-close:hover {
+  background-color: var(--bg-hover);
+}
+
+.booking-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 24px;
 }
